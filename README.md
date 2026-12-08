@@ -1,7 +1,7 @@
 # An open letter to web framework authors
 
 The letter, the three StarMaster stores it compares, and the scripts and raw results behind its
-numbers. The letter is at https://open-letter.exe.xyz/ (source: `open-letter/index.html`).
+numbers. The letter is at https://open-letter-web-devs.stardustdb.com/ (source: `open-letter/index.html`).
 
 | Directory | What it is |
 | --- | --- |
