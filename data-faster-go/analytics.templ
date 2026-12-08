@@ -1,0 +1,127 @@
+package main
+
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+templ analyticsPage(snapshot analyticsSnapshot) {
+	<div class="analytics-page" id="analytics-page">
+		<div hidden id="analytics-source" data-signals:_analytics-offline="false"
+			data-init="@get('/analytics/stream')"
+			data-on:datastar-fetch="if (evt.detail.el === el) $_analyticsOffline = ['retrying','error','retries-failed','finished'].includes(evt.detail.type)">
+		</div>
+		<p class="form-msg" role="status" data-show="$_analyticsOffline" style="display:none">Stream interrupted. Showing the last sample.</p>
+		@analyticsDashboard(snapshot,false)
+	</div>
+}
+
+templ analyticsDashboard(snapshot analyticsSnapshot, live bool) {
+	<div id="analytics-dashboard">
+		<header class="analytics-hero">
+			<div>
+				<p class="hero-eyebrow">Operations</p>
+				<h1 id="main-heading" tabindex="-1" class="count-heading">Live analytics</h1>
+				<p class="hero-lede">Server health, traffic, and latency from the live feed.</p>
+			</div>
+			<span class="arch-tag" data-show="!$_analyticsOffline" role="status">
+				if live {
+					Streaming
+				} else {
+					Connecting…
+				}
+			</span>
+		</header>
+		<div class="kpi-grid">
+			@analyticsMetric("Audience","Active viewers","Browser visits in the last 45 seconds",strconv.Itoa(len(snapshot.Viewers)))
+			@analyticsMetric("Traffic","Total views","Page requests since startup",strconv.FormatUint(snapshot.Views,10))
+			@analyticsMetric("Accounts","Registered users","Accounts with a password",strconv.FormatInt(snapshot.Users,10))
+			@analyticsMetric("Compute","Process CPU","CPU since the previous sample",fmt.Sprintf("%.1f%%",snapshot.CPU))
+			if snapshot.TotalRAM>0 {
+				@analyticsMetric("Memory","Host RAM","Used / total system memory",fmt.Sprintf("%.0f / %.0f MiB",snapshot.UsedRAM,snapshot.TotalRAM))
+			} else {
+				@analyticsMetric("Memory","Host RAM","Used / total system memory","Unavailable")
+			}
+			@analyticsMetric("Realtime","SSE connections","Open storefront streams",strconv.FormatInt(snapshot.Streams,10))
+		</div>
+		<section class="panel-card">
+			<h2>Trends</h2>
+			<div class="kpi-grid">
+				@analyticsTrend("HTTP page p50","ms",snapshot.History,func(p analyticsPoint)float64 {return p.Page})
+				@analyticsTrend("Host RAM used","MiB",snapshot.History,func(p analyticsPoint)float64 {return p.RAM})
+				@analyticsTrend("SSE connections","",snapshot.History,func(p analyticsPoint)float64 {return p.Streams})
+			</div>
+		</section>
+		<section class="panel-card analytics-playground">
+			<h2>Live map</h2>
+			<p class="muted">Hubs are illustrative. Counts represent active storefront browsers.</p>
+			<div class="analytics-globe-split">
+				<starmaster-globe class="analytics-globe-stage" counts={ analyticsHubCounts(snapshot.Viewers) }></starmaster-globe>
+				<aside class="analytics-viewers-panel">
+					<h3>Active viewers</h3>
+					if len(snapshot.Viewers)==0 {
+						<p class="muted">No active viewers.</p>
+					}
+					<ul class="analytics-viewer-list">
+						for _, viewer := range snapshot.Viewers {
+							<li class="analytics-viewer-row"><span>{ viewer.Hub }</span><span class="analytics-viewer-tab">{ viewer.Path }</span></li>
+						}
+					</ul>
+				</aside>
+			</div>
+		</section>
+		<section class="panel-card">
+			<h2>Latency percentiles</h2>
+			<div class="table-scroll">
+				<table class="perf-table">
+					<thead><tr><th scope="col">Request</th><th scope="col">Count</th><th scope="col">p50</th><th scope="col">p90</th><th scope="col">p99</th></tr></thead>
+					<tbody>
+						for _, metric := range snapshot.Latencies {
+							<tr><th scope="row">{ metric.Name }</th><td>{ strconv.FormatUint(metric.Count,10) }</td>
+								if metric.Count>0 {
+									<td>{ fmt.Sprintf("%.2f ms",metric.P50) }</td><td>{ fmt.Sprintf("%.2f ms",metric.P90) }</td><td>{ fmt.Sprintf("%.2f ms",metric.P99) }</td>
+								} else {
+									<td>—</td><td>—</td><td>—</td>
+								}
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
+	</div>
+}
+
+templ analyticsMetric(kind,title,hint,value string) {
+	<article class="kpi-card">
+		<span class="kpi-eyebrow">{ kind }</span>
+		<h2 class="kpi-title">{ title }</h2>
+		<p class="kpi-sub">{ hint }</p>
+		<p class="kpi-val">{ value }</p>
+	</article>
+}
+
+func analyticsSparkline(points []analyticsPoint, value func(analyticsPoint)float64) string {
+	var highest float64
+	for _,p:=range points {highest=max(highest,value(p))}
+	var line strings.Builder
+	for i,p:=range points {
+		y:=32.0
+		if highest>0 {y-=30*value(p)/highest}
+		fmt.Fprintf(&line,"%.1f,%.1f ",float64(i)*160/float64(max(1,len(points)-1)),y)
+	}
+	return line.String()
+}
+
+templ analyticsTrend(label,unit string,points []analyticsPoint, value func(analyticsPoint)float64) {
+	<article class="kpi-card">
+		<h3 class="kpi-title">{ label }</h3>
+		<svg viewBox="0 0 160 36" aria-hidden="true">
+			<polyline points={ analyticsSparkline(points,value) } fill="none" stroke="var(--accent1)" stroke-width="2"/>
+		</svg>
+		if len(points)>0 {
+			<span>{ fmt.Sprintf("%.2f %s",value(points[len(points)-1]),unit) }</span>
+		}
+	</article>
+}

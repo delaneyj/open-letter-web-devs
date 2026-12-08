@@ -1,0 +1,109 @@
+/** Production R2 custom domain (see Dockerfile / docker-compose defaults). */
+export const STARMASTER_CDN_ORIGIN = "https://cdn.starmaster.online";
+
+/** Strip trailing slashes from configured CDN base URLs. */
+function stripCdnBase(url: string | undefined): string | undefined {
+  if (!url) return undefined;
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+  return trimmed.replace(/\/+$/, "");
+}
+
+/** Base URL for bundled JS/CSS/SVG (e.g. `https://cdn.example.com/static`). */
+export function staticCdnBase(): string | undefined {
+  return stripCdnBase(process.env.STATIC_CDN_BASE_URL);
+}
+
+/** Base URL for pre-warmed WebP objects (e.g. `https://cdn.example.com/img`). */
+export function imageCdnBase(): string | undefined {
+  return stripCdnBase(process.env.IMAGE_CDN_BASE_URL);
+}
+
+/**
+ * Public URL for a file under `public/` (or minified styles served as `styles.css`).
+ * Falls back to same-origin paths when `STATIC_CDN_BASE_URL` is unset (local dev).
+ */
+export function staticSrc(file: string, version?: string): string {
+  const name = file.startsWith("/") ? file.slice(1) : file;
+  const base = staticCdnBase();
+  const url = base ? `${base}/${name}` : `/${name}`;
+  if (!version) return url;
+  return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(version)}`;
+}
+
+function originsFromCommaList(raw: string | undefined): string[] {
+  const origins: string[] = [];
+  if (!raw?.trim()) return origins;
+  for (const part of raw.split(",")) {
+    const trimmed = part.trim().replace(/\/+$/, "");
+    if (!trimmed) continue;
+    try {
+      origins.push(new URL(trimmed).origin);
+    } catch {
+      origins.push(trimmed);
+    }
+  }
+  return origins;
+}
+
+/** CSP `script-src` / `style-src` / `img-src` entries for configured CDN hosts. */
+export function cdnAllowedOrigins(): string[] {
+  const origins = new Set<string>();
+  for (const base of [staticCdnBase(), imageCdnBase()]) {
+    if (!base) continue;
+    try {
+      origins.add(new URL(base).origin);
+    } catch {
+      // ignore invalid env
+    }
+  }
+
+  // Uses the CDN:
+  if (
+    origins.size > 0 ||
+    process.env.NODE_ENV === "production" ||
+    process.env.STATIC_CDN_BASE_URL?.includes("cdn.starmaster.online") ||
+    process.env.IMAGE_CDN_BASE_URL?.includes("cdn.starmaster.online")
+  ) {
+    origins.add(STARMASTER_CDN_ORIGIN);
+  }
+
+  return [...origins];
+}
+
+/**
+ * Origins allowed to read R2 objects (CORS `Access-Control-Allow-Origin`).
+ * Set `CDN_CORS_ORIGINS` (comma-separated) and/or `APP_ORIGIN`; local dev ports are always included.
+ */
+export function cdnCorsAllowedOrigins(): string[] {
+  const origins = new Set<string>();
+  for (const o of originsFromCommaList(process.env.CDN_CORS_ORIGINS)) {
+    origins.add(o);
+  }
+  for (const o of originsFromCommaList(process.env.APP_ORIGIN)) {
+    origins.add(o);
+  }
+
+  if (!process.env.CDN_CORS_ORIGINS?.trim() && !process.env.APP_ORIGIN?.trim()) {
+    // Default app origins for R2 CORS when `CDN_CORS_ORIGINS` / `APP_ORIGIN` are unset.
+    for (const o of [
+      "https://starmaster.online",
+      "https://www.starmaster.online",
+      /** Coolify staging (see loadtest defaults). */
+      "https://starmaster.89.116.33.105.sslip.io",
+    ] as const) {
+      origins.add(o);
+    }
+  }
+
+  for (const host of ["localhost", "127.0.0.1"]) {
+    origins.add(`http://${host}:3000`);
+    origins.add(`http://${host}:3344`);
+  }
+
+  return [...origins];
+}
+
+export function placeholderSrc(): string {
+  return staticSrc("placeholder.svg");
+}

@@ -1,0 +1,44 @@
+warning: Git tree '/home/delaney/repos/remix-revolt' is dirty
+analytics-desktop-dark                                            pixels differ: 1787.04
+analytics-desktop-light                  DOM 84 lines differ      pixels differ: 1680.29
+analytics-mobile-light                                            pixels differ: 5758.61
+architecture-desktop-dark                                         pixels differ: 86.7268
+architecture-desktop-light               DOM 5 lines differ       pixels differ: 74.3294
+architecture-mobile-light                                         pixels differ: 271.596
+category-desktop-dark                                             pixels differ: 2124.96
+category-desktop-light                   DOM 5 lines differ       pixels differ: 1989.9
+category-mobile-light                                             pixels differ: 6515.67
+collection-desktop-dark                                           pixels differ: 2023.82
+collection-desktop-light                 DOM 5 lines differ       pixels differ: 1942.51
+collection-mobile-light                                           pixels differ: 114355
+home-desktop-dark                                                 pixels differ: 807.231
+home-desktop-light                       DOM 5 lines differ       pixels differ: 794.17
+home-desktop-light-user                  DOM 9 lines differ       pixels differ: 794.17
+home-mobile-light                                                 pixels differ: 421.858
+home-mobile-light-user                                            pixels differ: 421.858
+not-found-desktop-dark                                            pixels differ: 71.0458
+not-found-desktop-light                  DOM 5 lines differ       pixels differ: 57.9647
+not-found-mobile-light                                            pixels differ: 271.596
+order-desktop-dark                                                pixels differ: 71.0458
+order-desktop-light                      DOM 5 lines differ       pixels differ: 57.9647
+order-desktop-light-user                 DOM 9 lines differ       pixels differ: 57.9647
+order-history-desktop-dark                                        pixels differ: 71.0601
+order-history-desktop-light              DOM 5 lines differ       pixels differ: 57.9791
+order-history-desktop-light-user         DOM 9 lines differ       pixels differ: 57.9647
+order-history-mobile-light                                        pixels differ: 271.596
+order-history-mobile-light-user                                   pixels differ: 271.596
+order-mobile-light                                                pixels differ: 271.596
+order-mobile-light-user                                           pixels differ: 271.596
+product-desktop-dark                                              pixels differ: 3332.05
+product-desktop-light                    DOM 5 lines differ       pixels differ: 3145.45
+product-desktop-light-user               DOM 9 lines differ       pixels differ: 3145.46
+product-mobile-light                                              pixels differ: 11818.3
+product-mobile-light-user                                         pixels differ: 11818.3
+subcategory-desktop-dark                                          pixels differ: 2357.51
+subcategory-desktop-light                DOM 5 lines differ       pixels differ: 2185.01
+subcategory-mobile-light                                          pixels differ: 7397.53
+wishlist-desktop-dark                                             pixels differ: 71.0601
+wishlist-desktop-light                   DOM 5 lines differ       pixels differ: 57.9791
+wishlist-desktop-light-user              DOM 9 lines differ       pixels differ: 57.9647
+wishlist-mobile-light                                             pixels differ: 271.596
+wishlist-mobile-light-user                                        pixels differ: 271.596

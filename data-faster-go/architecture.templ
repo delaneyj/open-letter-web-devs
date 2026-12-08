@@ -1,0 +1,62 @@
+package main
+ 
+import "strconv"
+
+templ architecturePage() {
+	<div class="architecture-page" data-signals:_architecture-tab="'compare'">
+		<header class="arch-hero">
+			<div>
+				<p class="hero-eyebrow">StarMaster architecture</p>
+				<h1 id="main-heading" class="count-heading" tabindex="-1">Architecture</h1>
+				<p class="hero-lede">Go and templ render the NextFaster catalog. Datastar sends requests and applies HTML fragments for live search, cart, wishlist, and analytics.</p>
+				<ul class="arch-tags" aria-label="Core technologies">
+					for _, label := range []string{"Go", "templ", "Datastar", "SQLite + FTS5", "SQLC + Zombiezen", "SSE"} {
+						<li class="arch-tag">{ label }</li>
+					}
+				</ul>
+			</div>
+			<div class="arch-flow" aria-hidden="true">
+				<span class="arch-node">Navigate</span><span>→</span><span class="arch-node arch-node--accent">HTML + Inline CSS</span><span>→</span><span class="arch-node">Datastar</span><span>→</span><span class="arch-node">SSE</span>
+			</div>
+		</header>
+		<section class="panel-card">
+			<nav class="arch-tabs" aria-label="Architecture topics">
+				@architectureButton("compare","vs React")
+				@architectureButton("datastar","Datastar")
+				@architectureButton("sse","Live SSE")
+				@architectureButton("server","Server")
+			</nav>
+			<div id="arch-compare" data-show="$_architectureTab === 'compare'">
+				<h2>Catalog delivery</h2>
+				<p class="muted">The product grid arrives as server-rendered HTML with its critical CSS. Links work as soon as the browser parses them.</p>
+				<table class="compare-table"><thead><tr><th scope="col">Operation</th><th scope="col">NextFaster reference</th><th scope="col">Go storefront</th></tr></thead>
+					<tbody><tr><th scope="row">Initial navigation</th><td>React component tree and client hydration</td><td>HTML, inline CSS, and preloaded or inline product media</td></tr><tr><th scope="row">Search</th><td>Client renders data from a search request</td><td>Immediate request and an HTML result patch</td></tr><tr><th scope="row">Shopping actions</th><td>Product and cart controls use React components</td><td>Pending feedback and committed server state</td></tr></tbody>
+				</table>
+			</div>
+			<div id="arch-datastar" data-show="$_architectureTab === 'datastar'" style="display:none">
+				<h2>Datastar attributes</h2>
+				<p class="muted">Native forms submit storefront actions. Datastar shows pending feedback while the server handles the request.</p>
+				<pre class="arch-code"><code>{ `data-on:input="@get('/api/search')"` }</code></pre>
+			</div>
+			<div id="arch-sse" data-show="$_architectureTab === 'sse'" style="display:none">
+				<h2>Live server events</h2>
+				<p class="muted">Analytics and wishlist streams render the latest complete state. The wishlist also refreshes when a write succeeds in another tab.</p>
+				<pre class="arch-code"><code>{ `data-init="@get('/analytics/stream')"` }</code></pre>
+			</div>
+			<div id="arch-server" data-show="$_architectureTab === 'server'" style="display:none">
+				<h2>Go and SQLite</h2>
+				<p class="muted">SQLC generates SQLite queries for Zombiezen. Toolbelt owns transactions. Bounded caches store compressed catalog pages, search fragments, and WebP renditions.</p>
+				<pre class="arch-code"><code>{ `store.db.ReadTX(ctx, func(conn *sqlite.Conn) error { … })` }</code></pre>
+			</div>
+		</section>
+		<p class="muted">Catalog data from <a href="https://github.com/ethanniser/NextFaster">NextFaster</a>. Reference storefront <a href="https://github.com/aerojeyenth/StarMaster">StarMaster</a>.</p>
+	</div>
+}
+
+templ architectureButton(id,label string) {
+	<button type="button" class="arch-tab" aria-controls={ "arch-"+id }
+		aria-pressed={ strconv.FormatBool(id=="compare") }
+		data-attr:aria-pressed={ "String($_architectureTab === '"+id+"')" }
+		data-on:click={ "$_architectureTab = '"+id+"'" }
+	>{ label }</button>
+}

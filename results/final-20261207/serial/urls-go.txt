@@ -1,0 +1,5 @@
+http://127.0.0.1:3395/
+http://127.0.0.1:3395/art-books-and-educational-materials
+http://127.0.0.1:3395/products/anatomy-and-figure-drawing
+http://127.0.0.1:3395/products/anatomy-and-figure-drawing/3d-anatomy-models
+http://127.0.0.1:3395/products/drawing-accessories/Zipper-Cases/canvas-zipper-tool-bag

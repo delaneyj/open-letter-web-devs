@@ -1,0 +1,125 @@
+package main
+
+import "strconv"
+
+templ wishlistPage(p page) {
+	<div class="wishlist-page">
+		<div class="page-heading">
+			<h1 id="main-heading" tabindex="-1">Wishlist board</h1>
+			<p class="muted"><span class="desktop-only">Drag gifts between columns — Christmas, birthdays, or your own lists.</span><span class="mobile-only">Use Move to list to move gifts.</span></p>
+		</div>
+		if p.User == "" {
+			<div class="summary-box" style="max-width:24rem">
+				<p class="muted">Sign in to save a wishlist and sync it across tabs.</p>
+				<h2 class="auth-title">Log in to manage your wishlist</h2>
+				@accountForm("/wishlist")
+			</div>
+		} else {
+			<div hidden data-init="@get('/wishlist/updates')"></div>
+			@wishlistBoard(p.Wishlist, "")
+		}
+	</div>
+}
+
+templ wishlistToggle(slug string, saved bool) {
+	<form id="wishlist-product" method="post" action="/wishlist/toggle" { wishlistFormAttributes()... }>
+		<input type="hidden" name="productSlug" value={ slug }/>
+		<button type="submit" class="btn-outline" aria-pressed={ strconv.FormatBool(saved) } data-attr:disabled="Boolean($_wishlistPending)">
+			if saved {
+				Remove from wishlist
+			} else {
+				Save to wishlist
+			}
+		</button>
+		@wishlistFeedback()
+	</form>
+}
+
+templ wishlistFeedback() {
+	<span role="status" data-show="$_wishlistPending" style="display:none">Updating wishlist…</span>
+	<span role="status" data-show="$_wishlistError" style="display:none">Couldn’t confirm the update. Check your wishlist.</span>
+}
+
+func wishlistFormAttributes() templ.Attributes {
+	return templ.Attributes{
+		"data-indicator:_wishlist-pending": "",
+		"data-signals:_wishlist-error": "false",
+		"data-on:datastar-fetch": "if (evt.detail.el === el && evt.detail.type === 'error') $_wishlistError = true",
+		"data-on:submit__prevent": "if (!$_wishlistPending) { $_wishlistError = false; @post(el.action, {contentType:'form', retry:'never'}).catch(() => { $_wishlistError = true }) }",
+	}
+}
+
+templ wishlistBoard(columns []wishlistColumn, feedback string) {
+	<div id="wishlist-board">
+		<span id="cart-status" role="status"></span>
+		@cartFeedback("Adding to cart…")
+		<p role="status" class="form-msg">{ feedback }</p>
+		@wishlistFeedback()
+		<div class="wishlist-columns">
+			for _, column := range columns {
+				<section class="wishlist-col" data-on:dragover__prevent="evt.dataTransfer.dropEffect = 'move'"
+					data-on:drop__prevent="const form=el.querySelector('.wishlist-drop'); form.elements.itemId.value=evt.dataTransfer.getData('text/plain'); form.elements.before.value=evt.target.closest('[data-wishlist-item]')?.dataset.wishlistItem || ''; form.requestSubmit()"
+				>
+					<form class="wishlist-drop" method="post" action="/wishlist/move" hidden { wishlistFormAttributes()... }>
+						<input type="hidden" name="itemId"/>
+						<input type="hidden" name="before"/>
+						<input type="hidden" name="targetListId" value={ strconv.FormatInt(column.ID,10) }/>
+					</form>
+					<div class="wishlist-col-head">
+						if column.Default {
+							<h2 class="wishlist-col-title">{ column.Name }</h2>
+						} else {
+							<form method="post" action="/wishlist/rename" { wishlistFormAttributes()... }>
+								<input type="hidden" name="listId" value={ strconv.FormatInt(column.ID,10) }/>
+								<input aria-label="List name" class="wishlist-col-input" name="name" value={ column.Name } maxlength="80" required/>
+								<button class="btn-outline">Rename</button>
+							</form>
+							<form method="post" action="/wishlist/delete" { wishlistFormAttributes()... }>
+								<input type="hidden" name="listId" value={ strconv.FormatInt(column.ID,10) }/>
+								<button class="btn-danger">Delete list</button>
+							</form>
+						}
+					</div>
+					if len(column.Items)==0 {
+						<p class="muted">No saved products in this list.</p>
+					}
+					for _, item := range column.Items {
+						<article class="wishlist-card" data-wishlist-item={ strconv.FormatInt(item.ID,10) }>
+							<div class="wishlist-card-row">
+								<span class="wishlist-drag-handle" draggable="true" aria-label="Drag product"
+									data-on:pointerdown="if (evt.pointerType === 'touch') { el.setPointerCapture(evt.pointerId); el.dataset.touchDrag = 'true' }"
+									data-on:pointercancel="delete el.dataset.touchDrag"
+									data-on:pointerup="if (el.dataset.touchDrag) { delete el.dataset.touchDrag; const destination = document.elementFromPoint(evt.clientX, evt.clientY); const form = destination?.closest('.wishlist-col')?.querySelector('.wishlist-drop'); if (form) { form.elements.itemId.value = el.closest('[data-wishlist-item]').dataset.wishlistItem; form.elements.before.value = destination.closest('[data-wishlist-item]')?.dataset.wishlistItem || ''; form.requestSubmit() } }" data-on:dragstart="evt.dataTransfer.setData('text/plain', el.closest('[data-wishlist-item]').dataset.wishlistItem)">⠿</span>
+								@photo(item.Image,"",48)
+								<a class="wishlist-card-link" href={ item.Link }>{ item.Name }<div class="subcategory-meta">{ item.Price }</div></a>
+								<form method="post" action="/wishlist/remove" { wishlistFormAttributes()... }>
+									<input type="hidden" name="productSlug" value={ item.Slug }/>
+									<button class="btn-danger">Remove</button>
+								</form>
+							</div>
+							<div class="wishlist-card-footer">
+								@cartForm("add",item.Slug,"Add to cart")
+								<form method="post" action="/wishlist/move" { wishlistFormAttributes()... }>
+									<input type="hidden" name="itemId" value={ strconv.FormatInt(item.ID,10) }/>
+									<select aria-label="Move to list" name="targetListId" class="wishlist-select">
+										for _, target := range columns {
+											<option value={ strconv.FormatInt(target.ID,10) } selected?={ target.ID==column.ID }>{ target.Name }</option>
+										}
+									</select>
+									<button class="btn-outline">Move</button>
+								</form>
+							</div>
+						</article>
+					}
+				</section>
+			}
+			<section class="wishlist-col wishlist-col--add">
+				<div class="wishlist-col-head"><h2 class="wishlist-col-title">Add list</h2></div>
+				<form class="auth-form" method="post" action="/wishlist/create" { wishlistFormAttributes()... }>
+					<label class="field">List name<input name="name" maxlength="80" required/></label>
+					<button class="btn-primary">Create list</button>
+				</form>
+			</section>
+		</div>
+	</div>
+}

@@ -1,0 +1,130 @@
+{
+ "label": "go",
+ "base": "http://127.0.0.1:18080",
+ "pages": {
+  "home": {
+   "files": 1,
+   "bytes": 23272,
+   "inlineBytes": 181,
+   "scripts": [
+    {
+     "path": "/static/datastar-rocket-9a79a02152dcb1fed31a8bb5352bc807fdf29f7ceb2e2c02732c9f9730ea5f93.js",
+     "bytes": 23272
+    }
+   ]
+  },
+  "collection": {
+   "files": 1,
+   "bytes": 23272,
+   "inlineBytes": 181,
+   "scripts": [
+    {
+     "path": "/static/datastar-rocket-9a79a02152dcb1fed31a8bb5352bc807fdf29f7ceb2e2c02732c9f9730ea5f93.js",
+     "bytes": 23272
+    }
+   ]
+  },
+  "category": {
+   "files": 1,
+   "bytes": 23272,
+   "inlineBytes": 181,
+   "scripts": [
+    {
+     "path": "/static/datastar-rocket-9a79a02152dcb1fed31a8bb5352bc807fdf29f7ceb2e2c02732c9f9730ea5f93.js",
+     "bytes": 23272
+    }
+   ]
+  },
+  "subcategory": {
+   "files": 1,
+   "bytes": 23272,
+   "inlineBytes": 181,
+   "scripts": [
+    {
+     "path": "/static/datastar-rocket-9a79a02152dcb1fed31a8bb5352bc807fdf29f7ceb2e2c02732c9f9730ea5f93.js",
+     "bytes": 23272
+    }
+   ]
+  },
+  "product": {
+   "files": 1,
+   "bytes": 23272,
+   "inlineBytes": 181,
+   "scripts": [
+    {
+     "path": "/static/datastar-rocket-9a79a02152dcb1fed31a8bb5352bc807fdf29f7ceb2e2c02732c9f9730ea5f93.js",
+     "bytes": 23272
+    }
+   ]
+  },
+  "order": {
+   "files": 1,
+   "bytes": 23272,
+   "inlineBytes": 181,
+   "scripts": [
+    {
+     "path": "/static/datastar-rocket-9a79a02152dcb1fed31a8bb5352bc807fdf29f7ceb2e2c02732c9f9730ea5f93.js",
+     "bytes": 23272
+    }
+   ]
+  },
+  "order-history": {
+   "files": 1,
+   "bytes": 23272,
+   "inlineBytes": 181,
+   "scripts": [
+    {
+     "path": "/static/datastar-rocket-9a79a02152dcb1fed31a8bb5352bc807fdf29f7ceb2e2c02732c9f9730ea5f93.js",
+     "bytes": 23272
+    }
+   ]
+  },
+  "wishlist": {
+   "files": 1,
+   "bytes": 23272,
+   "inlineBytes": 181,
+   "scripts": [
+    {
+     "path": "/static/datastar-rocket-9a79a02152dcb1fed31a8bb5352bc807fdf29f7ceb2e2c02732c9f9730ea5f93.js",
+     "bytes": 23272
+    }
+   ]
+  },
+  "analytics": {
+   "files": 2,
+   "bytes": 26175,
+   "inlineBytes": 181,
+   "scripts": [
+    {
+     "path": "/static/analytics-globe-7e7b47570c545ace208d1c17d722cdf6aa583c3d9269932f0dede2dae1078b85.js",
+     "bytes": 2903
+    },
+    {
+     "path": "/static/datastar-rocket-9a79a02152dcb1fed31a8bb5352bc807fdf29f7ceb2e2c02732c9f9730ea5f93.js",
+     "bytes": 23272
+    }
+   ]
+  },
+  "architecture": {
+   "files": 1,
+   "bytes": 23272,
+   "inlineBytes": 181,
+   "scripts": [
+    {
+     "path": "/static/datastar-rocket-9a79a02152dcb1fed31a8bb5352bc807fdf29f7ceb2e2c02732c9f9730ea5f93.js",
+     "bytes": 23272
+    }
+   ]
+  },
+  "not-found": {
+   "files": 0,
+   "bytes": 0,
+   "inlineBytes": 0,
+   "scripts": []
+  }
+ },
+ "allPages": {
+  "files": 2,
+  "bytes": 26175
+ }
+}

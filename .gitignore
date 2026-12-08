@@ -1,0 +1,9 @@
+/starmaster/
+/remix/
+/data/
+datastar-js/data/
+/results/raw/
+/starmaster-tuned/
+/data-faster-go/bin/
+results/**/*.png
+results/**/*.webp

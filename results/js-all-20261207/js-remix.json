@@ -1,0 +1,895 @@
+{
+ "label": "remix",
+ "base": "http://127.0.0.1:18080",
+ "pages": {
+  "home": {
+   "files": 18,
+   "bytes": 47392,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    }
+   ]
+  },
+  "collection": {
+   "files": 18,
+   "bytes": 47392,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    }
+   ]
+  },
+  "category": {
+   "files": 18,
+   "bytes": 47392,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    }
+   ]
+  },
+  "subcategory": {
+   "files": 18,
+   "bytes": 47392,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    }
+   ]
+  },
+  "product": {
+   "files": 19,
+   "bytes": 48514,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/products/public/product-actions.@_TM_c4.tsx",
+     "bytes": 1122
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    }
+   ]
+  },
+  "order": {
+   "files": 19,
+   "bytes": 49084,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/app/actions/order/public/cart-controls.@zzasm-.tsx",
+     "bytes": 1692
+    },
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    }
+   ]
+  },
+  "order-history": {
+   "files": 18,
+   "bytes": 47392,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    }
+   ]
+  },
+  "wishlist": {
+   "files": 18,
+   "bytes": 47392,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    }
+   ]
+  },
+  "analytics": {
+   "files": 19,
+   "bytes": 51350,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/app/actions/public/analytics-live.@kyU3Au.tsx",
+     "bytes": 3958
+    },
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    }
+   ]
+  },
+  "architecture": {
+   "files": 19,
+   "bytes": 49010,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/app/actions/public/architecture-tabs.@sysdLJ.tsx",
+     "bytes": 1618
+    },
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    }
+   ]
+  },
+  "not-found": {
+   "files": 18,
+   "bytes": 47392,
+   "inlineBytes": 634,
+   "scripts": [
+    {
+     "path": "/assets/app/actions/public/entry.@f4zJ9j.tsx",
+     "bytes": 808
+    },
+    {
+     "path": "/assets/app/actions/public/shell-islands.@kDX6c4.tsx",
+     "bytes": 3301
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vnode.@-Jvj51.ts",
+     "bytes": 977
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/prefetch.@RGq0ZL.ts",
+     "bytes": 3881
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/run.@tLBCSp.ts",
+     "bytes": 4250
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/client-entries.@acUDz6.ts",
+     "bytes": 164
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/navigation.@YRzW0_.ts",
+     "bytes": 487
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/on-mixin.@YlcCsg.ts",
+     "bytes": 547
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame-runtime.@dnVMkX.ts",
+     "bytes": 1119
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/nonce.@ZN0N-1.ts",
+     "bytes": 575
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/vdom.@Bno5Z_.ts",
+     "bytes": 10337
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/frame.@AbwMCg.ts",
+     "bytes": 12329
+    },
+    {
+     "path": "/assets/packages/component/src/style/stylesheet.@9SV8Hz.ts",
+     "bytes": 771
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/diff-dom.@xnQ81o.ts",
+     "bytes": 2580
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/portal.@XZtQWl.ts",
+     "bytes": 1329
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/stream-protocol.@jPW1XF.ts",
+     "bytes": 460
+    },
+    {
+     "path": "/assets/packages/component/src/runtime/mixins/mixin.@D_obfs.ts",
+     "bytes": 2398
+    },
+    {
+     "path": "/assets/packages/component/src/style/css-mixin.@kgUKt8.ts",
+     "bytes": 1079
+    }
+   ]
+  }
+ },
+ "allPages": {
+  "files": 22,
+  "bytes": 55782
+ }
+}

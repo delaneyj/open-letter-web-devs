@@ -1,0 +1,135 @@
+{
+ "label": "tuned",
+ "base": "http://127.0.0.1:18080",
+ "pages": {
+  "home": {
+   "files": 1,
+   "bytes": 23309,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  },
+  "collection": {
+   "files": 1,
+   "bytes": 23309,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  },
+  "category": {
+   "files": 1,
+   "bytes": 23309,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  },
+  "subcategory": {
+   "files": 1,
+   "bytes": 23309,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  },
+  "product": {
+   "files": 1,
+   "bytes": 23309,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  },
+  "order": {
+   "files": 1,
+   "bytes": 23309,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  },
+  "order-history": {
+   "files": 1,
+   "bytes": 23309,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  },
+  "wishlist": {
+   "files": 1,
+   "bytes": 23309,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  },
+  "analytics": {
+   "files": 2,
+   "bytes": 25446,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/analytics-globe.js",
+     "bytes": 2137
+    },
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  },
+  "architecture": {
+   "files": 1,
+   "bytes": 23309,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  },
+  "not-found": {
+   "files": 1,
+   "bytes": 23309,
+   "inlineBytes": 0,
+   "scripts": [
+    {
+     "path": "/datastar-rocket.js",
+     "bytes": 23309
+    }
+   ]
+  }
+ },
+ "allPages": {
+  "files": 2,
+  "bytes": 25446
+ }
+}

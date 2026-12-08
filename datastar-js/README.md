@@ -1,0 +1,32 @@
+# StarMaster
+
+Multi-page NextFaster-style catalog: **Hono** + Kita JSX (`@kitajs/html`), **Bun** (SQLite, images, passwords), **Datastar** (patches answered in the response to each request), session auth, server-side guest carts, registered-user **wishlist** board (`/wishlist`). This tuned build renders the Remix 3 StarMaster demo's markup and CSS; see [TUNED.md](TUNED.md).
+
+## Code style
+
+TypeScript and TSX are formatted with [Biome](https://biomejs.dev) (line width 100). Use the Biome VS Code/Cursor extension with format on save, or run `bun run lint:fix` before committing.
+
+## Quick start
+
+```bash
+bun install
+cp .env.example .env    # optional
+bun run seed            # full catalog (~1M products); see scripts.md for limits
+bun run dev             # default http://localhost:3344 (PORT unset)
+```
+
+- `.env.example` uses `PORT=3000` (Docker); leave `PORT` unset for **3344** locally.
+- Local `AUTO_SEED=false` — seed manually. Images live under `data/originals/` and `data/img-cache/` (gitignored).
+- Small catalog: `SEED_PRODUCT_LIMIT=5000 bun run seed`
+
+## Docs
+
+| Topic                                        | File                                                      |
+| -------------------------------------------- | --------------------------------------------------------- |
+| **Architecture** (stack, routes, requests)   | [ARCHITECTURE.md](ARCHITECTURE.md) · also `/architecture` |
+| Seed, warm, CDN, Docker, Fly, lint/typecheck | [scripts.md](scripts.md)                                  |
+| `/healthz/perf`, analytics, k6               | [performance.md](performance.md)                          |
+| Cloudflare R2 setup                          | [docs/cloudflare-cdn.md](docs/cloudflare-cdn.md)          |
+| k6 scenarios & thresholds                    | [loadtest/README.md](loadtest/README.md)                  |
+
+**Run:** `bun run dev` (watch) · `bun run start` (prod) · `bun run seed` (catalog + mirror)

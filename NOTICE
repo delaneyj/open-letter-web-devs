@@ -1,0 +1,18 @@
+This repository contains work by others:
+
+- datastar-js/ is a modified copy of StarMaster by aerojeyenth
+  (https://github.com/aerojeyenth/StarMaster), included here with the author's permission.
+  StarMaster itself is a clone of NextFaster (https://github.com/ethanniser/NextFaster).
+
+- data-faster-go/static/datastar-rocket.js and datastar-js/public/datastar-rocket.js are the
+  official Datastar v1.0.5 bundle with Rocket, copyright Star Federation, MIT
+  (data-faster-go/LICENSE-Datastar).
+
+- data-faster-go/ follows the HTML and CSS of the Remix 3 StarMaster demo
+  (https://github.com/remix-run/remix/pull/12513), MIT (data-faster-go/LICENSE-Remix), and uses
+  the NextFaster catalog data (data-faster-go/LICENSE-NextFaster).
+
+- The Remix 3 store is not copied into this repository. The Nix flake fetches it at commit
+  642b1b0 of remix-run/remix.
+
+Everything else is copyright Delaney Gillilan, MIT (LICENSE).

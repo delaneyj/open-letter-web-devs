@@ -1,0 +1,165 @@
+<svg class="chart scale-log" viewBox="0 0 750 300" role="img" aria-labelledby="cwv-ttfb-log-t">
+<title id="cwv-ttfb-log-t">Time to first byte, median of the routes (ms, log scale)</title>
+<text x="64" y="18" class="chart-title">Time to first byte, median of the routes (ms, log scale)</text>
+<line x1="64" x2="490" y1="256.0" y2="256.0" class="chart-grid"/>
+<text x="56" y="260.0" class="chart-axis" text-anchor="end">10</text>
+<line x1="64" x2="490" y1="182.7" y2="182.7" class="chart-grid"/>
+<text x="56" y="186.7" class="chart-axis" text-anchor="end">100</text>
+<line x1="64" x2="490" y1="109.3" y2="109.3" class="chart-grid"/>
+<text x="56" y="113.3" class="chart-axis" text-anchor="end">1,000</text>
+<line x1="64" x2="490" y1="36.0" y2="36.0" class="chart-grid"/>
+<text x="56" y="40.0" class="chart-axis" text-anchor="end">10,000</text>
+<text x="64.0" y="276" class="chart-axis" text-anchor="middle">64</text>
+<text x="92.4" y="276" class="chart-axis" text-anchor="middle">128</text>
+<text x="149.2" y="276" class="chart-axis" text-anchor="middle">256</text>
+<text x="206.0" y="276" class="chart-axis" text-anchor="middle">384</text>
+<text x="262.8" y="276" class="chart-axis" text-anchor="middle">512</text>
+<text x="319.6" y="276" class="chart-axis" text-anchor="middle">640</text>
+<text x="376.4" y="276" class="chart-axis" text-anchor="middle">768</text>
+<text x="490.0" y="276" class="chart-axis" text-anchor="middle">1,024</text>
+<text x="277.0" y="294" class="chart-axis" text-anchor="middle">connections per app</text>
+<polyline points="64.0,193.4 92.4,193.3 149.2,190.2 206.0,189.0 262.8,186.2 319.6,187.0 376.4,186.3 490.0,182.7" fill="none" stroke="rgb(var(--ch-edge))" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="64.0" cy="193.4" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 64 connections: 71 ms</title></circle>
+<circle cx="92.4" cy="193.3" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 128 connections: 72 ms</title></circle>
+<circle cx="149.2" cy="190.2" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 256 connections: 79 ms</title></circle>
+<circle cx="206.0" cy="189.0" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 384 connections: 82 ms</title></circle>
+<circle cx="262.8" cy="186.2" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 512 connections: 90 ms</title></circle>
+<circle cx="319.6" cy="187.0" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 640 connections: 87 ms</title></circle>
+<circle cx="376.4" cy="186.3" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 768 connections: 89 ms</title></circle>
+<circle cx="490.0" cy="182.7" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 1,024 connections: 100 ms</title></circle>
+<polyline points="64.0,189.7 92.4,189.4 149.2,185.5 206.0,184.6 262.8,184.3 319.6,180.3 376.4,180.4 490.0,179.4" fill="none" stroke="rgb(var(--ch-edge))" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="64.0" cy="189.7" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 64 connections: 80 ms</title></circle>
+<circle cx="92.4" cy="189.4" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 128 connections: 81 ms</title></circle>
+<circle cx="149.2" cy="185.5" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 256 connections: 91 ms</title></circle>
+<circle cx="206.0" cy="184.6" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 384 connections: 94 ms</title></circle>
+<circle cx="262.8" cy="184.3" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 512 connections: 95 ms</title></circle>
+<circle cx="319.6" cy="180.3" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 640 connections: 108 ms</title></circle>
+<circle cx="376.4" cy="180.4" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 768 connections: 107 ms</title></circle>
+<circle cx="490.0" cy="179.4" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 1,024 connections: 111 ms</title></circle>
+<polyline points="64.0,192.3 92.4,190.8 149.2,186.0 206.0,175.7 262.8,175.9 319.6,171.8 376.4,170.2 490.0,168.1" fill="none" stroke="rgb(var(--ch-prompt))" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="64.0" cy="192.3" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 64 connections: 74 ms</title></circle>
+<circle cx="92.4" cy="190.8" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 128 connections: 77 ms</title></circle>
+<circle cx="149.2" cy="186.0" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 256 connections: 90 ms</title></circle>
+<circle cx="206.0" cy="175.7" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 384 connections: 124 ms</title></circle>
+<circle cx="262.8" cy="175.9" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 512 connections: 124 ms</title></circle>
+<circle cx="319.6" cy="171.8" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 640 connections: 141 ms</title></circle>
+<circle cx="376.4" cy="170.2" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 768 connections: 148 ms</title></circle>
+<circle cx="490.0" cy="168.1" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 1,024 connections: 158 ms</title></circle>
+<polyline points="64.0,190.3 92.4,190.6 149.2,185.9 206.0,180.6 262.8,176.2 319.6,176.1 376.4,172.3 490.0,165.3" fill="none" stroke="rgb(var(--ch-prompt))" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="64.0" cy="190.3" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 64 connections: 79 ms</title></circle>
+<circle cx="92.4" cy="190.6" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 128 connections: 78 ms</title></circle>
+<circle cx="149.2" cy="185.9" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 256 connections: 90 ms</title></circle>
+<circle cx="206.0" cy="180.6" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 384 connections: 107 ms</title></circle>
+<circle cx="262.8" cy="176.2" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 512 connections: 123 ms</title></circle>
+<circle cx="319.6" cy="176.1" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 640 connections: 123 ms</title></circle>
+<circle cx="376.4" cy="172.3" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 768 connections: 139 ms</title></circle>
+<circle cx="490.0" cy="165.3" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 1,024 connections: 173 ms</title></circle>
+<polyline points="64.0,155.8 92.4,133.1 149.2,101.1 206.0,81.4" fill="none" stroke="#ff3c32" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="64.0" cy="155.8" r="4" fill="#ff3c32" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), desktop, 64 connections: 232 ms</title></circle>
+<circle cx="92.4" cy="133.1" r="4" fill="#ff3c32" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), desktop, 128 connections: 474 ms</title></circle>
+<circle cx="149.2" cy="101.1" r="4" fill="#ff3c32" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), desktop, 256 connections: 1,295 ms</title></circle>
+<circle cx="206.0" cy="81.4" r="4" fill="#ff3c32" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), desktop, 384 connections: 2,401 ms</title></circle>
+<polyline points="64.0,140.9 92.4,130.0 149.2,99.6 206.0,78.6" fill="none" stroke="#ff3c32" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="64.0" cy="140.9" r="4" fill="rgb(var(--ch-surface))" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), mobile, 64 connections: 371 ms</title></circle>
+<circle cx="92.4" cy="130.0" r="4" fill="rgb(var(--ch-surface))" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), mobile, 128 connections: 523 ms</title></circle>
+<circle cx="149.2" cy="99.6" r="4" fill="rgb(var(--ch-surface))" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), mobile, 256 connections: 1,358 ms</title></circle>
+<circle cx="206.0" cy="78.6" r="4" fill="rgb(var(--ch-surface))" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), mobile, 384 connections: 2,621 ms</title></circle>
+<line x1="502" x2="526" y1="38.0" y2="38.0" stroke="rgb(var(--ch-edge))" stroke-width="3" stroke-dasharray=""/>
+<text x="532" y="42.0" class="chart-axis">Datastar/Go/Desktop</text>
+<line x1="502" x2="526" y1="56.0" y2="56.0" stroke="rgb(var(--ch-edge))" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="532" y="60.0" class="chart-axis">Datastar/Go/Mobile</text>
+<line x1="502" x2="526" y1="74.0" y2="74.0" stroke="rgb(var(--ch-prompt))" stroke-width="3" stroke-dasharray=""/>
+<text x="532" y="78.0" class="chart-axis">Datastar/Bun/Desktop</text>
+<line x1="502" x2="526" y1="92.0" y2="92.0" stroke="rgb(var(--ch-prompt))" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="532" y="96.0" class="chart-axis">Datastar/Bun/Mobile</text>
+<line x1="502" x2="526" y1="110.0" y2="110.0" stroke="#ff3c32" stroke-width="3" stroke-dasharray=""/>
+<text x="532" y="114.0" class="chart-axis">Remix/Node/Desktop (to 384)</text>
+<line x1="502" x2="526" y1="128.0" y2="128.0" stroke="#ff3c32" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="532" y="132.0" class="chart-axis">Remix/Node/Mobile (to 384)</text>
+</svg>
+
+<svg class="chart scale-linear" viewBox="0 0 750 300" role="img" aria-labelledby="cwv-ttfb-lin-t">
+<title id="cwv-ttfb-lin-t">Time to first byte, median of the routes (ms)</title>
+<text x="64" y="18" class="chart-title">Time to first byte, median of the routes (ms)</text>
+<line x1="64" x2="490" y1="256.0" y2="256.0" class="chart-grid"/>
+<text x="56" y="260.0" class="chart-axis" text-anchor="end">0</text>
+<line x1="64" x2="490" y1="219.3" y2="219.3" class="chart-grid"/>
+<text x="56" y="223.3" class="chart-axis" text-anchor="end">500</text>
+<line x1="64" x2="490" y1="182.7" y2="182.7" class="chart-grid"/>
+<text x="56" y="186.7" class="chart-axis" text-anchor="end">1,000</text>
+<line x1="64" x2="490" y1="146.0" y2="146.0" class="chart-grid"/>
+<text x="56" y="150.0" class="chart-axis" text-anchor="end">1,500</text>
+<line x1="64" x2="490" y1="109.3" y2="109.3" class="chart-grid"/>
+<text x="56" y="113.3" class="chart-axis" text-anchor="end">2,000</text>
+<line x1="64" x2="490" y1="72.7" y2="72.7" class="chart-grid"/>
+<text x="56" y="76.7" class="chart-axis" text-anchor="end">2,500</text>
+<line x1="64" x2="490" y1="36.0" y2="36.0" class="chart-grid"/>
+<text x="56" y="40.0" class="chart-axis" text-anchor="end">3,000</text>
+<text x="64.0" y="276" class="chart-axis" text-anchor="middle">64</text>
+<text x="92.4" y="276" class="chart-axis" text-anchor="middle">128</text>
+<text x="149.2" y="276" class="chart-axis" text-anchor="middle">256</text>
+<text x="206.0" y="276" class="chart-axis" text-anchor="middle">384</text>
+<text x="262.8" y="276" class="chart-axis" text-anchor="middle">512</text>
+<text x="319.6" y="276" class="chart-axis" text-anchor="middle">640</text>
+<text x="376.4" y="276" class="chart-axis" text-anchor="middle">768</text>
+<text x="490.0" y="276" class="chart-axis" text-anchor="middle">1,024</text>
+<text x="277.0" y="294" class="chart-axis" text-anchor="middle">connections per app</text>
+<polyline points="64.0,250.8 92.4,250.7 149.2,250.2 206.0,250.0 262.8,249.4 319.6,249.6 376.4,249.5 490.0,248.7" fill="none" stroke="rgb(var(--ch-edge))" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="64.0" cy="250.8" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 64 connections: 71 ms</title></circle>
+<circle cx="92.4" cy="250.7" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 128 connections: 72 ms</title></circle>
+<circle cx="149.2" cy="250.2" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 256 connections: 79 ms</title></circle>
+<circle cx="206.0" cy="250.0" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 384 connections: 82 ms</title></circle>
+<circle cx="262.8" cy="249.4" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 512 connections: 90 ms</title></circle>
+<circle cx="319.6" cy="249.6" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 640 connections: 87 ms</title></circle>
+<circle cx="376.4" cy="249.5" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 768 connections: 89 ms</title></circle>
+<circle cx="490.0" cy="248.7" r="4" fill="rgb(var(--ch-edge))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), desktop, 1,024 connections: 100 ms</title></circle>
+<polyline points="64.0,250.1 92.4,250.1 149.2,249.3 206.0,249.1 262.8,249.0 319.6,248.1 376.4,248.1 490.0,247.9" fill="none" stroke="rgb(var(--ch-edge))" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="64.0" cy="250.1" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 64 connections: 80 ms</title></circle>
+<circle cx="92.4" cy="250.1" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 128 connections: 81 ms</title></circle>
+<circle cx="149.2" cy="249.3" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 256 connections: 91 ms</title></circle>
+<circle cx="206.0" cy="249.1" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 384 connections: 94 ms</title></circle>
+<circle cx="262.8" cy="249.0" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 512 connections: 95 ms</title></circle>
+<circle cx="319.6" cy="248.1" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 640 connections: 108 ms</title></circle>
+<circle cx="376.4" cy="248.1" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 768 connections: 107 ms</title></circle>
+<circle cx="490.0" cy="247.9" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-edge))" stroke-width="2"><title>Datastar (Go), mobile, 1,024 connections: 111 ms</title></circle>
+<polyline points="64.0,250.6 92.4,250.3 149.2,249.4 206.0,246.9 262.8,246.9 319.6,245.7 376.4,245.2 490.0,244.4" fill="none" stroke="rgb(var(--ch-prompt))" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="64.0" cy="250.6" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 64 connections: 74 ms</title></circle>
+<circle cx="92.4" cy="250.3" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 128 connections: 77 ms</title></circle>
+<circle cx="149.2" cy="249.4" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 256 connections: 90 ms</title></circle>
+<circle cx="206.0" cy="246.9" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 384 connections: 124 ms</title></circle>
+<circle cx="262.8" cy="246.9" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 512 connections: 124 ms</title></circle>
+<circle cx="319.6" cy="245.7" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 640 connections: 141 ms</title></circle>
+<circle cx="376.4" cy="245.2" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 768 connections: 148 ms</title></circle>
+<circle cx="490.0" cy="244.4" r="4" fill="rgb(var(--ch-prompt))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), desktop, 1,024 connections: 158 ms</title></circle>
+<polyline points="64.0,250.2 92.4,250.3 149.2,249.4 206.0,248.2 262.8,247.0 319.6,247.0 376.4,245.8 490.0,243.3" fill="none" stroke="rgb(var(--ch-prompt))" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="64.0" cy="250.2" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 64 connections: 79 ms</title></circle>
+<circle cx="92.4" cy="250.3" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 128 connections: 78 ms</title></circle>
+<circle cx="149.2" cy="249.4" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 256 connections: 90 ms</title></circle>
+<circle cx="206.0" cy="248.2" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 384 connections: 107 ms</title></circle>
+<circle cx="262.8" cy="247.0" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 512 connections: 123 ms</title></circle>
+<circle cx="319.6" cy="247.0" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 640 connections: 123 ms</title></circle>
+<circle cx="376.4" cy="245.8" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 768 connections: 139 ms</title></circle>
+<circle cx="490.0" cy="243.3" r="4" fill="rgb(var(--ch-surface))" stroke="rgb(var(--ch-prompt))" stroke-width="2"><title>Datastar (Bun), mobile, 1,024 connections: 173 ms</title></circle>
+<polyline points="64.0,238.9 92.4,221.3 149.2,161.0 206.0,80.0" fill="none" stroke="#ff3c32" stroke-width="2.5" stroke-dasharray=""/>
+<circle cx="64.0" cy="238.9" r="4" fill="#ff3c32" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), desktop, 64 connections: 232 ms</title></circle>
+<circle cx="92.4" cy="221.3" r="4" fill="#ff3c32" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), desktop, 128 connections: 474 ms</title></circle>
+<circle cx="149.2" cy="161.0" r="4" fill="#ff3c32" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), desktop, 256 connections: 1,295 ms</title></circle>
+<circle cx="206.0" cy="80.0" r="4" fill="#ff3c32" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), desktop, 384 connections: 2,401 ms</title></circle>
+<polyline points="64.0,228.8 92.4,217.6 149.2,156.4 206.0,63.8" fill="none" stroke="#ff3c32" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="64.0" cy="228.8" r="4" fill="rgb(var(--ch-surface))" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), mobile, 64 connections: 371 ms</title></circle>
+<circle cx="92.4" cy="217.6" r="4" fill="rgb(var(--ch-surface))" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), mobile, 128 connections: 523 ms</title></circle>
+<circle cx="149.2" cy="156.4" r="4" fill="rgb(var(--ch-surface))" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), mobile, 256 connections: 1,358 ms</title></circle>
+<circle cx="206.0" cy="63.8" r="4" fill="rgb(var(--ch-surface))" stroke="#ff3c32" stroke-width="2"><title>Remix (Node), mobile, 384 connections: 2,621 ms</title></circle>
+<line x1="502" x2="526" y1="38.0" y2="38.0" stroke="rgb(var(--ch-edge))" stroke-width="3" stroke-dasharray=""/>
+<text x="532" y="42.0" class="chart-axis">Datastar/Go/Desktop</text>
+<line x1="502" x2="526" y1="56.0" y2="56.0" stroke="rgb(var(--ch-edge))" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="532" y="60.0" class="chart-axis">Datastar/Go/Mobile</text>
+<line x1="502" x2="526" y1="74.0" y2="74.0" stroke="rgb(var(--ch-prompt))" stroke-width="3" stroke-dasharray=""/>
+<text x="532" y="78.0" class="chart-axis">Datastar/Bun/Desktop</text>
+<line x1="502" x2="526" y1="92.0" y2="92.0" stroke="rgb(var(--ch-prompt))" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="532" y="96.0" class="chart-axis">Datastar/Bun/Mobile</text>
+<line x1="502" x2="526" y1="110.0" y2="110.0" stroke="#ff3c32" stroke-width="3" stroke-dasharray=""/>
+<text x="532" y="114.0" class="chart-axis">Remix/Node/Desktop (to 384)</text>
+<line x1="502" x2="526" y1="128.0" y2="128.0" stroke="#ff3c32" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="532" y="132.0" class="chart-axis">Remix/Node/Mobile (to 384)</text>
+</svg>

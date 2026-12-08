@@ -1,0 +1,53 @@
+import { db } from "../client";
+import { LruCache } from "../lru";
+import type { User } from "../types";
+import { mapUser, type UserRow } from "./user-map";
+
+const sessionUserCache = new LruCache<string, { user: User; expiresAt: number }>(10_000);
+
+const qCreateSession = db.query(
+  `INSERT INTO sessions(token_hash, user_id, expires_at, created_at) VALUES(?, ?, ?, ?)`,
+);
+
+const qDeleteSession = db.query(`DELETE FROM sessions WHERE token_hash = ?`);
+
+const qSessionWithUser = db.query<UserRow & { expires_at: number }, [string, number]>(
+  `SELECT u.id, u.username, u.password_hash, u.created_at, u.is_guest, u.tab_id,
+          s.expires_at
+   FROM sessions s
+   JOIN users u ON u.id = s.user_id
+   WHERE s.token_hash = ? AND s.expires_at > ?`,
+);
+
+export function clearSessionUserCache(): void {
+  sessionUserCache.clear();
+}
+
+export function createSession(
+  tokenHash: string,
+  userId: number,
+  expiresAt: number,
+  createdAt: number,
+) {
+  qCreateSession.run(tokenHash, userId, expiresAt, createdAt);
+}
+
+export function deleteSession(tokenHash: string) {
+  qDeleteSession.run(tokenHash);
+  sessionUserCache.delete(tokenHash);
+}
+
+export function getSessionUser(tokenHash: string, now: number): User | null {
+  const cached = sessionUserCache.get(tokenHash);
+  if (cached) {
+    if (cached.expiresAt > now) return cached.user;
+    sessionUserCache.delete(tokenHash);
+  }
+
+  const row = qSessionWithUser.get(tokenHash, now);
+  if (!row) return null;
+
+  const user = mapUser(row);
+  sessionUserCache.set(tokenHash, { user, expiresAt: row.expires_at });
+  return user;
+}

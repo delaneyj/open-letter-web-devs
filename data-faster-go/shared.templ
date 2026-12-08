@@ -1,0 +1,237 @@
+package main
+
+import ("strconv"; "encoding/json")
+
+templ storefront(p page) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<meta name="color-scheme" content="light dark"/>
+			<script>try { const theme = localStorage.getItem("starmaster_theme"); if (theme === "light" || theme === "dark") document.querySelector("meta[name=color-scheme]").content = theme } catch {}</script>
+			<title>{ p.Title } | StarMaster</title>
+			@storefrontStyles
+			if p.Kind == "account" || p.Kind == "history" || p.Kind == "order" || p.Kind == "wishlist" || p.Kind == "analytics" || p.Kind == "architecture" {
+				<link rel="stylesheet" href={ staticPath("reference.css") }/>
+			}
+			if p.Kind == "product" && p.Image != "" && p.InlineHero == "" {
+				<link rel="preload" as="image" href={ p.Image } fetchpriority="high"/>
+			}
+			if p.Kind=="analytics" {
+				@globemap()
+				<script type="module" src={ staticPath("analytics-globe.js") }></script>
+			}
+			<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a.logo, .sidebar a, .breadcrumb a, .category-tile, .subcategory-card, .product-card"},"eagerness":"moderate"}]}</script>
+		</head>
+		<body data-signals:_menu="false" data-on:keydown__window="if (evt.key === 'Escape' && $_menu) { $_menu = false; document.querySelector('[aria-controls=categories-nav]').focus() }">
+			@catalogHeader(p)
+			if p.User!="" {
+				<div hidden data-init={ orderStreamAction(p) }></div>
+			}
+			if p.Layout != nil {
+				@p.Layout
+			} else {
+				@storefrontLayout(p)
+			}
+			@catalogFooter()
+			<script type="module" fetchpriority="low" src={ staticPath("datastar-rocket.js") }></script>
+		</body>
+	</html>
+}
+
+templ storefrontLayout(p page) {
+	<div class={ "app-shell", templ.KV("app-shell--no-sidebar", p.Kind=="wishlist" || p.Kind=="analytics" || p.Kind=="architecture" || p.Kind=="order" || p.Kind=="history") }>
+		@catalogSidebar(p)
+		<main id="main-content" class="main-content"
+			if p.View != "" && p.View != "product" && !p.StreamCatalog {
+				data-ignore
+			}
+		>
+			if p.View != "" {
+				@referenceCatalogContent(p)
+				<nav aria-label="Pages">
+					if p.Prev != "" {
+						<a href={ p.Prev }>Previous page</a>
+					}
+					if p.Next != "" {
+						<a href={ p.Next }>Next page</a>
+					}
+				</nav>
+			} else if p.Kind=="wishlist" {
+				@wishlistPage(p)
+			} else if p.Kind=="analytics" {
+				@analyticsPage(p.Analytics)
+			} else if p.Kind=="architecture" {
+				@architecturePage()
+			} else {
+				<h1 id="main-heading" tabindex="-1">{ p.Title }</h1>
+				switch p.Kind {
+					case "order":
+						@orderPlaced("")
+						@cartContents(p)
+					case "history":
+						if p.User == "" {
+							<p>Log in to view your order history.</p>
+							@accountForm("/order-history")
+						} else {
+							@orderHistoryContents(p.History)
+						}
+					case "account":
+						if p.User != "" {
+							<p>Signed in as { p.User }</p><a href="/wishlist">Wishlist</a>
+							<form method="post" action="/account/logout"><button>Log out</button></form>
+						} else {
+							@accountForm("")
+						}
+				}
+			}
+		</main>
+	</div>
+}
+
+templ photo(src, alt string, size int) {
+	if src!="" {
+		<img
+			src={ src }
+			alt={ alt }
+			width={ strconv.Itoa(size) }
+			height={ strconv.Itoa(size) }
+			if size == 256 {
+				decoding="sync"
+				loading="eager"
+				fetchpriority="high"
+			} else {
+				loading="lazy"
+				decoding="async"
+				fetchpriority="low"
+			}
+		/>
+	}
+}
+
+templ orderLink(n int64) {
+	<span id="order-link" class="cart-badge"
+		if n == 0 {
+			hidden
+		}
+	>{ strconv.FormatInt(n,10) }</span>
+}
+
+templ cartStatus() {
+	<span role="status" id="cart-status">Added to order.</span>
+}
+
+func cartRequestAttributes() templ.Attributes {
+	return templ.Attributes{
+		"data-indicator:_cart-pending": "",
+		"data-signals:_cart-unconfirmed": "false",
+		"data-on:datastar-fetch": "if (evt.detail.el === el && evt.detail.type === 'error') $_cartUnconfirmed = true",
+		"data-on:submit__prevent": "if (!$_cartPending) { $_cartUnconfirmed = false; @post(el.action, {retry: 'never'}).catch(() => { $_cartUnconfirmed = true }) }",
+	}
+}
+
+templ cartForm(action, slug, label string) {
+	<form method="post" action={ path("cart", action, slug) } { cartRequestAttributes()... }>
+		<button type="submit" data-attr:aria-busy="String(Boolean($_cartPending))" data-attr:disabled="Boolean($_cartPending)">{ label }</button>
+	</form>
+}
+
+templ cartFeedback(message string) {
+	<span class="form-msg" role="status" data-show="$_cartPending" style="display:none">{ message }</span>
+	<span class="form-msg" role="status" data-show="$_cartUnconfirmed" style="display:none">Couldn’t confirm the update. Check your cart.</span>
+}
+
+templ cartContents(p page) {
+	<div id="cart-contents">
+		@cartFeedback("Updating cart…")
+		<div class="order-grid">
+			<div class="order-items">
+				if len(p.Cart)==0 {
+					<div class="empty-cart" role="status">
+						<p>Your cart is empty. Add products from the catalog.</p>
+						<a href="/" class="btn-outline">Go to home</a>
+						<a href="/order-history" class="btn-outline">View order history</a>
+					</div>
+				} else {
+					<p class="delivery-note-accent">Delivers in 2–4 weeks</p>
+					for _, item := range p.Cart {
+						<article class="cart-item">
+							<a class="cart-item-link" href={ path("products",item.CategorySlug,item.SubcategorySlug,item.Slug) }>
+								@photo(item.Image,"",48)
+								<div><h2>{ item.Name }</h2><p>{ item.Description }</p></div>
+							</a>
+							<div class="cart-item-controls">
+								<div class="qty-group" role="group" aria-label={ "Quantity for "+item.Name }>
+									@cartQuantityForm("decrease",item.Slug,item.Name,"−","Decrease quantity of ",false)
+									<span class="qty-val" aria-live="polite">{ strconv.FormatInt(item.Quantity,10) }</span>
+									@cartQuantityForm("increase",item.Slug,item.Name,"+","Increase quantity of ",item.Quantity>=99)
+								</div>
+								<div class="cart-item-pricing">
+									<span class="cart-item-unit">{ money(item.Cents) } each</span>
+									<span class="cart-item-line">{ money(item.Cents*item.Quantity) }</span>
+								</div>
+								@cartForm("remove",item.Slug,"Remove")
+							</div>
+						</article>
+					}
+				}
+			</div>
+			<div class="order-summary">
+				<div class="summary-box">
+					<p class="summary-total">Merchandise <span>{ money(p.Total) }</span></p>
+					<p class="muted">Demo checkout. Shipping and tax are not calculated.</p>
+				</div>
+				if p.User == "" {
+					<p>Log in to place an order.</p>
+					@accountForm("/order")
+				} else if len(p.Cart)>0 {
+					<form method="post" action="/api/orders/place" { cartRequestAttributes()... }>
+						<button class="btn-primary" data-attr:disabled="Boolean($_cartPending)">Place order</button>
+					</form>
+				}
+			</div>
+		</div>
+	</div>
+}
+
+templ searchResults(q string, rows []result) {
+	<div id="search-results" class="search-results" aria-live="polite">
+		if q!="" && len(rows)==0 {
+			<div class="search-empty" role="status">No results found</div>
+		}
+		for _,v:=range rows {
+			<a class="search-option" href={ v.Link } data-on:keydown="if (evt.key === 'ArrowDown' || evt.key === 'ArrowUp') { evt.preventDefault(); ((evt.key === 'ArrowDown' ? el.nextElementSibling : el.previousElementSibling) || el.closest('.search').querySelector('input')).focus() }">
+				if v.Image != "" {
+					<img src={ v.Image } alt="" width="40" height="40" decoding="async"/>
+				}
+				<div class="search-option-body">
+					<div class="search-option-title">{ v.Name }</div>
+					<div class="search-option-sub">{ v.Subtitle }</div>
+				</div>
+				<span class="search-option-price">${ v.Price }</span>
+			</a>
+		}
+	</div>
+}
+
+templ catalogBlocks(groups []section, first int) {
+	for i, group := range groups {
+		<div id={ "catalog-block-" + strconv.Itoa(first+i) }>@referenceCategoryGrid(group, 0, true)</div>
+	}
+}
+
+templ accountForm(returnTo string) {
+	<form class="auth-form" method="post" action="/account/login">
+		<input type="hidden" name="returnTo" value={ returnTo }/>
+		<label class="field">Username<input name="username" autocomplete="username" required maxlength="100"/></label>
+		<label class="field">Password<input name="password" type="password" autocomplete="current-password" required maxlength="256"/></label>
+		<div><button>Log in</button> <button formaction="/account/register">Create account</button></div>
+	</form>
+}
+
+// The globe component imports Datastar by name, so it shares the instance the page loads.
+func globemap() templ.Component {
+	source, _ := json.Marshal(map[string]any{"imports":map[string]string{"datastar":staticPath("datastar-rocket.js")}})
+	return templ.Raw(`<script type="importmap">` + string(source) + "</script>")
+}

@@ -1,0 +1,80 @@
+package main
+
+import (
+	"fmt"
+	"strconv"
+	"time"
+)
+
+templ cartQuantityForm(action,slug,name,label,prefix string, atLimit bool) {
+	<form method="post" action={ path("cart", action, slug) } { cartRequestAttributes()... }>
+		<button class="qty-btn" type="submit" aria-label={ prefix+name }
+			if atLimit {
+				disabled
+			} else {
+				data-attr:disabled="Boolean($_cartPending)"
+			}
+		>{ label }</button>
+	</form>
+}
+
+templ orderHistoryContents(history orderHistory) {
+	<div id="order-history">
+		if len(history.Groups)==0 {
+			<p>You have no previous orders.</p>
+		} else {
+			<form method="get" action="/order-history" class="history-pager">
+				<label>Orders per page
+					<select name="size" data-on:change="el.form.requestSubmit()">
+						for _, size := range []int64{5,10,15} {
+							<option value={ strconv.FormatInt(size,10) } selected?={ size==history.Size }>{ strconv.FormatInt(size,10) }</option>
+						}
+					</select>
+				</label>
+				<button>Apply</button>
+			</form>
+			for _, order := range history.Groups {
+				<details class="history-order-disclosure" id={ fmt.Sprintf("history-order-%d",order.ID) }>
+					<summary class="history-order-summary">
+						<span class="history-chevron icon-end" aria-hidden="true"></span>
+						<span class="history-order-disclosure-copy">
+							<time datetime={ order.Date.Format(time.RFC3339) }>{ order.Date.Format("Jan 2, 2006") }</time>
+							<span class="history-order-group-details muted">{ fmt.Sprintf("Order #%d · %s · %d lines · %s",order.ID,order.Number,len(order.Items),money(order.Total)) }</span>
+						</span>
+					</summary>
+					<div class="history-order-items">
+						for _, item := range order.Items {
+							<article class="history-order-item">
+								<a href={ path("products",item.CategorySlug,item.SubcategorySlug,item.Slug) } class="history-order-product">
+									@photo(item.Image,"",48)
+									<span class="history-order-name">{ item.Name }</span>
+								</a>
+								<dl class="history-item-dl">
+									<div class="history-order-meta-item"><dt>Qty</dt><dd>{ strconv.FormatInt(item.Quantity,10) }</dd></div>
+									<div class="history-order-meta-item"><dt>Line total</dt><dd>{ money(item.Cents*item.Quantity) }<span class="muted history-order-unit"> at { money(item.Cents) }</span></dd></div>
+								</dl>
+							</article>
+						}
+					</div>
+				</details>
+			}
+			<nav class="history-pager history-pager-bar" aria-label="Order history pagination">
+				if history.Page>1 {
+					<a href={ fmt.Sprintf("/order-history?page=%d&size=%d",history.Page-1,history.Size) }>Previous page</a>
+				}
+				<p>{ fmt.Sprintf("Page %d of %d",history.Page,history.Pages) }</p>
+				if history.Page<history.Pages {
+					<a href={ fmt.Sprintf("/order-history?page=%d&size=%d",history.Page+1,history.Size) }>Next page</a>
+				}
+			</nav>
+		}
+	</div>
+}
+
+templ orderPlaced(number string) {
+	<div id="order-placed" role="status">
+		if number!="" {
+			<p>Order placed. { number } <a href="/order-history">View orders</a></p>
+		}
+	</div>
+}

@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  --blue: #1d4ed8;
+  --ink: #172235;
+  --line: #d6dce4;
+  --hover: #edf4ff;
+  --gap: 1rem;
+  font: 15px/1.45 Arial, sans-serif;
+  color: var(--ink);
+}
+* {box-sizing: border-box}
+body {margin: 0; min-height: 100dvh; display: flex; flex-direction: column}
+a {color: var(--blue); text-decoration: none}
+a:hover {text-decoration: underline}
+header, footer {display: flex; align-items: center; gap: var(--gap); padding: .8rem 1.3rem; background: white}
+header {border-bottom: 2px solid var(--blue); position: sticky; top: 0; z-index: 2; flex-wrap: wrap}
+.brand {font-size: 2.2rem; font-weight: 750; letter-spacing: -.065em}
+nav {display: flex; align-items: center; gap: var(--gap)}
+header nav {margin-left: auto}
+.search {position: relative; width: min(32vw, 34rem)}
+input {font: inherit; border: 1px solid #8996aa; border-radius: .25rem; padding: .55rem .75rem; width: 100%}
+.search > div {position: absolute; top: 100%; width: 100%; background: white; box-shadow: 0 4px 12px #15203026; max-height: 55vh; overflow: auto}
+#search-results {a {display: flex; align-items: center; padding: .5rem; gap: .5rem; border-bottom: 1px solid var(--line)} img {width: 2.5rem; height: 2.5rem; object-fit: contain} strong {margin-left: auto} p {padding: 0 1rem}}
+.layout {display: flex; flex: 1; min-width: 0}
+aside {width: 16rem; flex: none; border-right: 1px solid var(--line); padding: var(--gap); font-family: ui-monospace,monospace;
+  nav {display: grid; gap: .2rem; position: sticky; top: 5rem; max-height: calc(100dvh - 5.5rem); overflow: auto}
+  h2 {font-size: 1rem; color: var(--blue); border-bottom: 1px solid}
+  a {padding: .2rem; color: var(--ink); font-size: .85rem}
+}
+main {min-width: 0; flex: 1; padding: clamp(1rem,2vw,2rem)}
+h1,h2 {line-height: 1.15; margin: 0 0 .75rem}
+h1 {font-size: clamp(1.35rem,3vw,2rem); color: var(--blue); border-bottom: 1px solid var(--blue); padding-bottom: .4rem}
+h2 {font-size: 1.2rem}
+main > section ~ section {content-visibility: auto; contain-intrinsic-block-size: auto 24rem}
+section {padding-block: var(--gap); border-bottom: 1px solid var(--line)}
+.tiles {display: grid; grid-template-columns: repeat(auto-fill,minmax(min(8.25rem,100%),1fr)); gap: .65rem}
+.tile {display: grid; align-content: start; justify-items: center; text-align: center; gap: .35rem; padding: .55rem; color: var(--ink); font: .82rem/1.35 ui-monospace,monospace; border-radius: .25rem;
+  img,.tile-photo {width: 4.25rem; height: 4.25rem; object-fit: contain; border: 1px solid var(--line)}
+}
+.tile:hover,aside a:hover,#search-results a:hover {background: var(--hover)}
+.product,.cart li {display: flex; flex-wrap: wrap; align-items: start; gap: var(--gap)}
+.product {img {width: min(100%,16rem); aspect-ratio: 1; object-fit: contain; border: 1px solid var(--line)} div {flex: 1 1 15rem} strong {font-size: 1.35rem} form {margin: var(--gap) 0}}
+button {font: inherit; font-weight: 600; border: none; border-radius: .25rem; padding: .55rem .95rem; color: white; background: var(--blue); cursor: pointer}
+.crumbs {flex-wrap: wrap; font-size: .85rem; margin-bottom: var(--gap)}
+.cart {list-style: none; padding: 0; li {padding: var(--gap) 0; border-bottom: 1px solid var(--line); align-items: center} a {flex: 1}}
+.account {display: grid; gap: var(--gap); max-width: 25rem}
+footer {justify-content: space-between; border-top: 1px solid var(--line); font-size: .85rem}
+@media(max-width: 760px){
+  main > section ~ section {contain-intrinsic-block-size: auto 80rem}
+  aside {display: none}
+  header {gap: .5rem; padding: .6rem 1rem}
+  .search {width: 100%; order: 3}
+  .brand {font-size: 1.6rem}
+  header nav {font-size: .86rem; gap: .65rem; flex-wrap: wrap}
+}

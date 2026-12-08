@@ -1,0 +1,1 @@
+{"seconds": 173.5, "requests": 4856, "rps": 28.0, "error_pct": 0.062, "codes": {"200": 4823, "304": 30, "499": 3}, "cpu_cores": 0.023, "mem_mb": 250, "peak_mb": 261, "rss_peak_mb": 65, "p50_ms": 3.94, "p95_ms": 47.59, "p99_ms": 88.21}

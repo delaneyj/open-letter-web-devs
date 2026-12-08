@@ -1,0 +1,53 @@
+services:
+  starmaster:
+    build: .
+    # Coolify proxies over the Docker network — do not bind a fixed host port
+    # (0.0.0.0:3000 is often already taken). For local host access, use:
+    #   docker compose run --service-ports ...  OR  -p 3000:3000
+    expose:
+      - "3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HTTP_IDLE_TIMEOUT_SECONDS: "120"
+      APP_ORIGIN: "${APP_ORIGIN:-}"
+      DATA_DIR: /data
+      DATABASE_PATH: /data/starmaster.db
+      ORIGINALS_DIR: /app/data/originals
+      IMAGE_CACHE_DIR: /app/data/img-cache
+      STATIC_CDN_BASE_URL: "${STATIC_CDN_BASE_URL:-https://cdn.starmaster.online/static}"
+      IMAGE_CDN_BASE_URL: "${IMAGE_CDN_BASE_URL:-https://cdn.starmaster.online/img}"
+      AUTO_SEED: "true"
+      SEED_ZIP_PATH: /data/data.zip
+      SEED_ZIP_URL: https://media.githubusercontent.com/media/ethanniser/NextFaster/main/data/data.zip
+      SEED_SQL_PATH: ""
+      SEED_PRODUCT_LIMIT: "${SEED_PRODUCT_LIMIT:-}"
+      SEED_MIRROR_IMAGES: "true"
+      WARM_IMAGE_CACHE: "false"
+      WARM_IMAGE_CACHE_ON_BOOT: "${WARM_IMAGE_CACHE_ON_BOOT:-false}"
+      FORCE_RESEED: "${FORCE_RESEED:-}"
+      FORCE_SEED_INDEX: "${FORCE_SEED_INDEX:-}"
+      FORCE_IMAGE_WARM: "${FORCE_IMAGE_WARM:-}"
+      PERF_SLOW_MS: "100"
+      PERF_SAMPLE_MAX: "500000"
+      PERF_SUMMARY_INTERVAL_MS: "300000"
+      PERF_TOKEN: "${PERF_TOKEN:-}"
+      WAL_CHECKPOINT: "${WAL_CHECKPOINT:-}"
+      WAL_CHECKPOINT_INTERVAL_MS: "60000"
+      STYLES_MINIFY: "${STYLES_MINIFY:-}"
+    volumes:
+      - starmaster_data:/data
+      - starmaster_originals:/app/data/originals
+      - starmaster_img_cache:/app/data/img-cache
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    restart: unless-stopped
+
+volumes:
+  starmaster_data:
+  starmaster_originals:
+  starmaster_img_cache:

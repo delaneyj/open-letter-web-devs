@@ -1,0 +1,62 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796122893,
+        "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-playwright": {
+      "locked": {
+        "lastModified": 1792023843,
+        "narHash": "sha256-mDq1mwINV0kWT1hHSnWD2AMc0D93OcEoK+FKC5f7fwg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1e7da2489c0ba3a06bceec1b444fbc02c5223ab1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1e7da2489c0ba3a06bceec1b444fbc02c5223ab1",
+        "type": "github"
+      }
+    },
+    "remix-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796583472,
+        "narHash": "sha256-0ErOutiWdcdkn9YPkirKNG0RiStv0tuxUS6rK3Rxp8s=",
+        "owner": "remix-run",
+        "repo": "remix",
+        "rev": "642b1b0abb0c2c22c21ede4a5bb6bdc846be8cb8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "remix-run",
+        "repo": "remix",
+        "rev": "642b1b0abb0c2c22c21ede4a5bb6bdc846be8cb8",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "nixpkgs-playwright": "nixpkgs-playwright",
+        "remix-src": "remix-src"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

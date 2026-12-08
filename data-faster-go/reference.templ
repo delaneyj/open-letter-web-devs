@@ -1,0 +1,267 @@
+package main
+
+import (
+	"fmt"
+	"strconv"
+	"github.com/dustin/go-humanize"
+)
+
+templ catalogHeader(p page) {
+	<a href="#main-heading" class="sr-only skip-link">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-bar">
+			<div class="header-start">
+				<button type="button" class="header-action mobile-only" aria-controls="categories-nav" aria-label="Browse categories" aria-expanded="false" data-attr:aria-expanded="$_menu ? 'true' : 'false'" data-on:click="$_menu = !$_menu">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+				</button>
+				<a href="/" class="logo"><span class="logo-mark" aria-hidden="true">✦</span> StarMaster</a>
+			</div>
+			<div class="header-search">
+				<search class="search-form search" data-signals:q="''" data-signals:_open="false" data-on:focusout="if (!el.contains(evt.relatedTarget)) $_open = false" data-on:keydown="if (evt.key === 'Escape') { el.querySelector('input').focus(); $_open = false }">
+					<form action="/api/search" method="get" data-on:submit__prevent="if ($q.trim() && !$_searchPending && !$_searchUnconfirmed) el.querySelector('#search-results a')?.click()">
+						<label class="search-wrap" for="site-search">
+							<span class="sr-only">Search products</span>
+							<svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+							<input id="site-search" class="search-input" name="q" type="search" placeholder="Search SKUs, categories…" aria-label="Search products" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="256" data-bind:q data-indicator:_search-pending data-signals:_search-unconfirmed="false" data-on:datastar-fetch="if (evt.detail.el === el && evt.detail.type === 'error') $_searchUnconfirmed = true" data-on:focus="$_open = true" data-on:input="$_open = true; $_searchUnconfirmed = false; if ($q.trim()) @get('/api/search', {retry: 'never'}).catch(() => { $_searchUnconfirmed = true })" data-on:keydown="if (evt.key === 'ArrowDown' &amp;&amp; $_open &amp;&amp; $q.trim()) { evt.preventDefault(); el.closest('search').querySelector('#search-results a')?.focus() }"/>
+						</label>
+						<div class="search-results search-empty" role="status" data-show="$_open && $q.trim().length && $_searchPending" style="display:none">Searching…</div>
+						<div class="search-results search-empty" role="status" data-show="$_open && $q.trim().length && !$_searchPending && $_searchUnconfirmed" style="display:none">Search unavailable. Try again.</div>
+						<div data-show="$_open && $q.trim().length && !$_searchPending && !$_searchUnconfirmed" style="display:none">
+							@searchResults("", nil)
+						</div>
+					</form>
+				</search>
+			</div>
+			<nav class="header-actions" aria-label="Account and shopping">
+				<a href="/order" class="header-action" aria-label="Cart">
+					@cartIcon("17")
+					<span class="header-action-label">Cart</span>
+					@orderLink(p.Count)
+				</a>
+				<a href="/wishlist" class="header-action desktop-only">
+					<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+					<span>Wishlist</span>
+				</a>
+				<a href="/order-history" class="header-action desktop-only">
+					<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14h6M9 18h6M9 10h6"/></svg>
+					<span>Orders</span>
+				</a>
+				<span class="header-divider desktop-only" aria-hidden="true"></span>
+				<a href="/account" class="header-action auth-trigger" aria-label="Account">
+					<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+					<span class="header-action-label">
+						if p.User == "" {
+							Log in
+						} else {
+							{ p.User }
+						}
+					</span>
+					<span class="desktop-only" aria-hidden="true">▾</span>
+				</a>
+			</nav>
+		</div>
+	</header>
+}
+
+templ cartIcon(size string) {
+	<svg width={ size } height={ size } viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+}
+
+templ catalogFooter() {
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<a href="/" class="footer-logo"><span class="logo-mark" aria-hidden="true">✦</span> StarMaster</a>
+			<nav class="footer-links" aria-label="Site">
+				<a href="/architecture">Architecture</a>
+				<a href="/analytics">Analytics</a>
+				<a href="https://github.com/remix-run/remix" aria-label="View Remix on GitHub">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+				</a>
+			</nav>
+			<button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch color scheme" data-on:click="const meta = document.querySelector('meta[name=color-scheme]'); meta.content = (meta.content === 'dark' || (meta.content === 'light dark' && matchMedia('(prefers-color-scheme: dark)').matches)) ? 'light' : 'dark'; try { localStorage.setItem('starmaster_theme', meta.content) } catch {}">
+				<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+			</button>
+		</div>
+	</footer>
+}
+
+templ catalogSidebar(p page) {
+	<button type="button" id="sidebar-scrim" class="sidebar-scrim" aria-label="Close categories" data-attr:data-open="String($_menu)" data-on:click="$_menu = false"></button>
+	<nav id="categories-nav" class="sidebar" aria-label="Collections" data-attr:data-open="String($_menu)">
+		<h2>Collections</h2>
+		<ul>
+			for _, g := range p.Nav {
+				<li>
+					<a href={ g.Link }
+						if g.Link == p.Collection {
+							if p.View == "collection" {
+								aria-current="page"
+							} else {
+								aria-current="location"
+							}
+						}
+					>{ g.Name }</a>
+				</li>
+			}
+		</ul>
+	</nav>
+}
+
+templ catalogBreadcrumbs(p page) {
+	<nav class="breadcrumb" aria-label="Breadcrumbs">
+		<ol>
+			<li><a href="/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a></li>
+			for i, c := range p.Crumbs {
+				<li><a href={ c.Link }
+					if i == len(p.Crumbs)-1 {
+						aria-current="page"
+					}
+				><span>{ c.Name }</span></a></li>
+			}
+		</ol>
+	</nav>
+}
+
+templ catalogHero(p page) {
+	<section class="hero-card" aria-labelledby="main-heading">
+		<div>
+			<p class="hero-eyebrow">Meridian Index</p>
+			<h1 id="main-heading" class="catalog-banner" tabindex="-1">Browse the <em>{ humanize.Comma(p.ProductCount) }</em>-SKU catalog</h1>
+			<p class="hero-lede">Server-rendered shelves, live cart and search over the wire—built with Remix 3 for instant paint, zero layout shift, and sub-frame interaction latency.</p>
+		</div>
+		<dl class="hero-stats">
+			<div class="hero-stat"><dt class="hero-stat-label">Products</dt><dd class="hero-stat-val">{ humanize.Comma(p.ProductCount) }</dd></div>
+			<div class="hero-stat"><dt class="hero-stat-label">Collections</dt><dd class="hero-stat-val">{ strconv.Itoa(len(p.Nav)) }</dd></div>
+			<div class="hero-stat"><dt class="hero-stat-label">Categories</dt><dd class="hero-stat-val">{ strconv.Itoa(p.CategoryCount) }</dd></div>
+		</dl>
+	</section>
+}
+
+templ catalogThumbnail(t tile, eager, first bool) {
+	<img src={ t.Image } alt="" width="48" height="48" decoding="async"
+		if eager {
+			loading="eager"
+		} else {
+			loading="lazy"
+		}
+		if first {
+			fetchpriority="high"
+		}
+	/>
+}
+
+templ referenceCategoryGrid(g section, eager int, images bool) {
+	<div class="category-grid">
+		for i, t := range g.Tiles {
+			<a class="category-tile" href={ t.Link }>
+				if images {
+					@catalogThumbnail(t, i < eager, i == 0 && eager > 0)
+				} else {
+					<span class="category-photo" aria-hidden="true"></span>
+				}
+				<span>{ t.Name }</span>
+			</a>
+		}
+	</div>
+}
+
+templ referenceProductGrid(g section, eager int) {
+	<div class="product-grid">
+		for i, t := range g.Tiles {
+			<a class="product-card" href={ t.Link }>
+				@catalogThumbnail(t, i < eager, i == 0 && eager > 0)
+				<div class="product-card-body">
+					<div class="product-card-name">{ t.Name }</div>
+					<p class="product-card-desc">{ t.Description }</p>
+					<div class="product-card-price">{ t.Price }</div>
+				</div>
+			</a>
+		}
+	</div>
+}
+
+templ referenceCatalogContent(p page) {
+	if p.View != "home" {
+		@catalogBreadcrumbs(p)
+	}
+	switch p.View {
+		case "home":
+			@catalogHero(p)
+			<div>
+				for i, g := range p.Sections {
+					<section class={ "collection-section", templ.KV("collection-section--deferred", i > 0) }>
+						<div class="collection-header"><span class="collection-num">{ fmt.Sprintf("%02d ·", i+1) }</span><h2><a class="collection-heading" href={ g.Link }>{ g.Name }</a></h2></div>
+						if i == 0 {
+							@referenceCategoryGrid(g, 8, true)
+						} else if p.StreamCatalog {
+							<div id={ "catalog-block-" + strconv.Itoa(i) }>@referenceCategoryGrid(g, 0, false)</div>
+						} else {
+							@referenceCategoryGrid(g, 0, true)
+						}
+					</section>
+				}
+			</div>
+			if p.StreamCatalog && len(p.Sections) > 1 {
+				<div id="catalog-stream" hidden data-init="@get('/catalog/blocks', {filterSignals: {include: /^$/}})"></div>
+			}
+		case "product":
+			<div class="product-detail">
+				<h1 id="main-heading" tabindex="-1">{ p.Title }</h1>
+				<div class="product-detail-main" data-ignore>
+					if p.InlineHero != "" {
+						<img class="product-hero" src={ templ.SafeURL(p.InlineHero) } alt={ p.Title } width="256" height="256" loading="eager" fetchpriority="high" decoding="async"/>
+					} else {
+						<img class="product-hero" src={ p.Image } alt={ p.Title } width="256" height="256" loading="eager" fetchpriority="high" decoding="async"/>
+					}
+					<p class="product-description">{ p.Description }</p>
+				</div>
+				<p class="product-price">{ p.Price }</p>
+				<div class="product-actions">
+					<form method="post" action={ path("cart", "add", p.Slug) } { cartRequestAttributes()... }>
+						<button type="submit" class="btn-primary add-to-cart-btn" data-attr:aria-busy="String(Boolean($_cartPending))" data-attr:disabled="Boolean($_cartPending)">
+							@cartIcon("16")
+							<span>Add to cart</span>
+						</button>
+					</form>
+					if p.User != "" {
+						<div hidden data-init={ wishlistProductStream(p.Slug) }></div>
+						@wishlistToggle(p.Slug,p.WishlistSaved)
+					}
+					@cartFeedback("Adding to cart…")
+					<span data-show="!$_cartPending && !$_cartUnconfirmed">
+						<span role="status" id="cart-status"></span>
+					</span>
+				</div>
+				for _, g := range p.Sections {
+					<section class="related-products" aria-labelledby="related-heading" data-ignore>
+						<h2 id="related-heading">{ g.Name }</h2>
+						@referenceProductGrid(g, 0)
+					</section>
+				}
+			</div>
+		default:
+			<div class="catalog-page">
+				<h1 id="main-heading" tabindex="-1" class="count-heading">{ p.Heading }</h1>
+				for i, g := range p.Sections {
+					switch p.View {
+						case "collection":
+							@referenceCategoryGrid(g, 12, true)
+						case "category":
+							<section class={ "subcollection-section", templ.KV("collection-section--deferred", i >= 2) }>
+								<h2>{ g.Name }</h2>
+								<div class="subcategory-grid">
+									for j,t := range g.Tiles {
+										<a class="subcategory-card" href={ t.Link }>
+											@catalogThumbnail(t, i == 0 && j < 6, i == 0 && j == 0)
+											<div><div class="subcategory-name">{ t.Name }</div><div class="subcategory-meta">{ humanize.Comma(t.Count) } products</div></div>
+										</a>
+									}
+								</div>
+							</section>
+						case "subcategory":
+							@referenceProductGrid(g, 8)
+					}
+				}
+			</div>
+	}
+}

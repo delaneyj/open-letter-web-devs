@@ -1,0 +1,1 @@
+{"conns":4,"seconds":15,"rps":29360,"error_pct":0,"p50_ms":0.12,"p95_ms":0.25,"p99_ms":0.33,"cpu_cores":0.829,"store_cgroup_cores":0.757,"rss_peak_mb":21}
