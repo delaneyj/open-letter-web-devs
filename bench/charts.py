@@ -124,15 +124,30 @@ for load in LOADS:
             data["p99"][app][load] = o["latencyPercentiles"]["p99"] * 1000
 
 W, H, L, R, T, B = 640, 300, 64, 150, 36, 44
+NW = 400  # width of the narrow variant (phones): legend below the plot instead of beside it
+
+
+def _title(text, narrow):
+    """The chart title, wrapped onto two lines in the narrow variant."""
+    if not narrow or len(text) <= 40:
+        return f'<text x="{L}" y="18" class="chart-title">{text}</text>'
+    cut = text.rfind(" (") if " (" in text else text.rfind(" ", 0, 40)
+    return f'<text x="{L}" y="18" class="chart-title">{text[:cut]}<tspan x="{L}" dy="18">{text[cut + 1:]}</tspan></text>'
+
+
+def _cls(log, narrow):
+    return f'chart {"scale-log" if log else "scale-linear"} {"chart-narrow" if narrow else "chart-wide"}'
 
 
 def line_chart(name, title, metric, loads, log=None, unit="ms"):
     """Writes <name>.svg holding a log and a linear version; the page shows one (see .scale-log)."""
-    parts = [_line_svg(name, title, metric, loads, lg, unit) for lg in (True, False)]
+    parts = [_line_svg(name, title, metric, loads, lg, unit, nw) for nw in (False, True) for lg in (True, False)]
     (OUT / f"{name}.svg").write_text("\n".join(parts))
 
 
-def _line_svg(name, title, metric, loads, log, unit):
+def _line_svg(name, title, metric, loads, log, unit, narrow=False):
+    W, R = (NW, 16) if narrow else (globals()["W"], globals()["R"])
+    T = globals()["T"] + (18 if narrow else 0)
     loads = [l for l in loads if any(l in data[metric][a] for a, _, _ in APPS)]
     if not loads:
         return ""  # no data yet; the page keeps an empty slot
@@ -156,10 +171,11 @@ def _line_svg(name, title, metric, loads, log, unit):
         ticks = [i * step for i in range(int(round(hi / step)) + 1)]
     fmt = lambda v: f"{v:,.0f}" if v >= 10 or v == int(v) else (f"{v:.1f}" if v >= 1 else f"{v:.2g}")
     title = f"{title} ({unit}{', log scale' if log else ''})"
-    sid = f"{name}-{'log' if log else 'lin'}-t"
-    g = [f'<svg class="chart {'scale-log' if log else 'scale-linear'}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{sid}">',
+    sid = f"{name}-{'log' if log else 'lin'}{'-n' if narrow else ''}-t"
+    rows = sum(1 for a, _, _ in APPS if any(l in data[metric][a] for l in loads)) if narrow else 0
+    g = [f'<svg class="{_cls(log, narrow)}" viewBox="0 0 {W} {H + (10 + 20 * rows if narrow else 0)}" role="img" aria-labelledby="{sid}">',
          f'<title id="{sid}">{title}</title>',
-         f'<text x="{L}" y="18" class="chart-title">{title}</text>']
+         _title(title, narrow)]
     for t in ticks:
         g.append(f'<line x1="{L}" x2="{W - R}" y1="{y(t):.1f}" y2="{y(t):.1f}" class="chart-grid"/>')
         g.append(f'<text x="{L - 8}" y="{y(t) + 4:.1f}" class="chart-axis" text-anchor="end">{fmt(t)}</text>')
@@ -182,12 +198,17 @@ def _line_svg(name, title, metric, loads, log, unit):
             g.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="{color}"><title>{label}, {"idle" if l == 0 else f"{l} connections"}: {fmt(data[metric][app][l])} {unit}</title></circle>')
         last = have[-1]
         ends.append([pts[-1][1], label if last == loads[-1] else f"{label}, at {last:,}:", color, data[metric][app][last]])
-    ends.sort()
-    for i in range(1, len(ends)):  # keep end labels apart
-        ends[i][0] = max(ends[i][0], ends[i - 1][0] + 16)
+    if narrow:  # legend rows below the plot
+        ends = [[H + 14 + 20 * i, *e[1:]] for i, e in enumerate(ends)]
+        lx = L - 30
+    else:
+        lx = W - R + 6
+        ends.sort()
+        for i in range(1, len(ends)):  # keep end labels apart
+            ends[i][0] = max(ends[i][0], ends[i - 1][0] + 16)
     for ly, label, color, v in ends:
-        g.append(f'<line x1="{W - R + 6}" x2="{W - R + 18}" y1="{ly:.1f}" y2="{ly:.1f}" stroke="{color}" stroke-width="3"/>')
-        g.append(f'<text x="{W - R + 22}" y="{ly + 4:.1f}" class="chart-label" fill="var(--color-text-strong)">{label} {fmt(v)}</text>')
+        g.append(f'<line x1="{lx}" x2="{lx + 12}" y1="{ly:.1f}" y2="{ly:.1f}" stroke="{color}" stroke-width="3"/>')
+        g.append(f'<text x="{lx + 16}" y="{ly + 4:.1f}" class="chart-label" fill="var(--color-text-strong)">{label} {fmt(v)}</text>')
     g.append("</svg>")
     return "\n".join(g) + "\n"
 
@@ -260,14 +281,15 @@ DEVICES = [("desktop", "", lambda c, a=None: c), ("mobile", "6 4", lambda c, a=N
 SURFACE = "rgb(var(--ch-surface))"
 
 
-def device_chart(name, title, metrics, log, unit="ms"):
+def device_chart(name, title, metrics, log, unit="ms", narrow=False):
     """One line per store and device: desktop solid in the store colour, mobile dashed in a lighter shade."""
     series = [(m, dev, dash, shade) for m, (dev, dash, shade) in zip(metrics, DEVICES) if m]
     loads = sorted({l for m, *_ in series for a, _, _ in APPS for l in data[m][a]})
     vals = [v for m, *_ in series for a, _, _ in APPS for v in data[m][a].values()]
     if not vals:
         return ""
-    w, R2 = W + 110, R + 80  # room for the legend
+    w, R2 = (NW, -14) if narrow else (W + 110, R + 80)  # room for the legend beside the plot, or none
+    T = globals()["T"] + (18 if narrow else 0)
     p0, p1 = min(loads), max(loads)
     x = lambda l: L + (w - L - R2 - 30) * (l - p0) / ((p1 - p0) or 1)
     top = max(vals) or 1
@@ -284,8 +306,10 @@ def device_chart(name, title, metrics, log, unit="ms"):
         ticks = [i * step for i in range(int(round(hi / step)) + 1)]
     title = f"{title} ({unit}{', log scale' if log else ''})"
     sid = f"{name}-{'log' if log else 'lin'}-t"
-    g = [f'<svg class="chart {"scale-log" if log else "scale-linear"}" viewBox="0 0 {w} {H}" role="img" aria-labelledby="{sid}">',
-         f'<title id="{sid}">{title}</title>', f'<text x="{L}" y="18" class="chart-title">{title}</text>']
+    rows = sum(1 for a, _, _ in APPS for m, *_ in series if data[m][a]) if narrow else 0
+    sid += "-n" if narrow else ""
+    g = [f'<svg class="{_cls(log, narrow)}" viewBox="0 0 {w} {H + (10 + 20 * rows if narrow else 0)}" role="img" aria-labelledby="{sid}">',
+         f'<title id="{sid}">{title}</title>', _title(title, narrow)]
     for t in ticks:
         g.append(f'<line x1="{L}" x2="{w - R2 - 30}" y1="{y(t):.1f}" y2="{y(t):.1f}" class="chart-grid"/>')
         g.append(f'<text x="{L - 8}" y="{y(t) + 4:.1f}" class="chart-axis" text-anchor="end">{t:,.0f}</text>')
@@ -306,17 +330,17 @@ def device_chart(name, title, metrics, log, unit="ms"):
                 g.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="{fill}" stroke="{c}" stroke-width="2"><title>{label}, {dev}, {l:,} connections: {data[m][app][l]:,.0f} {unit}</title></circle>')
             stop = "" if have[-1] == loads[-1] else f" (to {have[-1]:,})"
             legend.append((f"{SHORT[app]}/{dev.capitalize()}{stop}", c, dash))
-    ly = T + 2
+    ly, lx = (H + 14, L - 30) if narrow else (T + 2, w - R2 - 18)
     for text, c, dash in legend:
-        g.append(f'<line x1="{w - R2 - 18}" x2="{w - R2 + 6}" y1="{ly:.1f}" y2="{ly:.1f}" stroke="{c}" stroke-width="3" stroke-dasharray="{dash}"/>')
-        g.append(f'<text x="{w - R2 + 12}" y="{ly + 4:.1f}" class="chart-axis">{text}</text>')
-        ly += 18
+        g.append(f'<line x1="{lx}" x2="{lx + 24}" y1="{ly:.1f}" y2="{ly:.1f}" stroke="{c}" stroke-width="3" stroke-dasharray="{dash}"/>')
+        g.append(f'<text x="{lx + 30}" y="{ly + 4:.1f}" class="chart-axis">{text}</text>')
+        ly += 20 if narrow else 18
     g.append("</svg>")
     return "\n".join(g) + "\n"
 
 
 def device_charts(name, title, metrics, unit="ms"):
-    (OUT / f"{name}.svg").write_text("\n".join(device_chart(name, title, metrics, lg, unit) for lg in (True, False)))
+    (OUT / f"{name}.svg").write_text("\n".join(device_chart(name, title, metrics, lg, unit, nw) for nw in (False, True) for lg in (True, False)))
 
 
 def range_chart(name, title, pairs, unit="ms"):
